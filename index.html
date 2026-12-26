@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf9f3">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="하얏트 리젠시 다낭에서 가까운 카페, 식당, 시장. 32개 채널의 영상 속 주문법과 자리, 대기 시간을 지도에서 직접 확인하세요.">
+<title>다낭, 한 잔과 한 끼 · 다낭식탁</title>
+<meta property="og:title" content="다낭, 한 잔과 한 끼">
+<meta property="og:description" content="가게마다 주문부터 자리까지, 영상 속 그 장면과 지도를 함께 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mementoaicompany-lab.github.io/danang-table-map/cover.jpg">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="preload" href="guide.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="head.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+<header class="siteHead">
+ <div class="wrap headerRow">
+  <a class="brand" href="#places" aria-label="다낭식탁 처음으로"><img src="icon.svg" width="44" height="44" alt="">다낭식탁</a>
+  <nav id="nav" aria-label="주요 메뉴"></nav>
+  <div class="utility"><button type="button" class="infoBtn" data-action="info" aria-label="이 여행서와 출처"><span data-icon="book"></span><span>여행서 소개</span></button><button class="globalSearch" data-action="search" aria-label="장소 검색"><span data-icon="search"></span></button></div>
+ </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="hero wrap" id="intro">
+ <div class="art"><img src="cover.jpg" alt="다낭 바닷가의 나무 탁자 위에 놓인 핀 커피와 반미, 쌀국수 일러스트" width="1600" height="900" fetchpriority="high"></div>
+ <div class="heroCopy">
+  <p class="kicker"><i></i> ĐÀ NẴNG <span>✴</span> HỘI AN</p>
+  <h1>다낭, <br>한 잔과 한 끼<span class="period">.</span></h1>
+  <p class="dek">32개 채널이 귀띔한 주문법과 숨은 자리.<br> 하얏트에서 가까운 곳부터 영상으로 확인해요.</p>
+  <button class="quietLink" data-view="tips">현지 팁 읽기 <span data-icon="arrow"></span></button>
+ </div>
+ <div class="bookMark" aria-hidden="true">CÀ PHÊ <em>&amp;</em> BẾP</div>
+</section>
+<section id="discover" class="wrap" aria-label="장소 탐색">
+ <div class="finder" id="finder">
+  <div class="finderTop">
+   <div id="cats" class="cats" role="group" aria-label="종류별로 보기"></div>
+   <label class="find"><span data-icon="search"></span><input id="q" type="search" name="place" placeholder="가게, 메뉴, 유튜버 검색" aria-label="가게, 메뉴, 유튜버 검색" autocomplete="off" autocapitalize="off" enterkeyhint="search"></label>
+  </div>
+  <div class="finderBase">
+   <div id="areas" class="rail" role="group" aria-label="지역별로 보기"></div>
+   <div id="filters">
+    <label class="choose"><span data-icon="voice"></span><select id="by" aria-label="채널별로 보기"></select></label>
+    <label class="choose"><span data-icon="sort"></span><select id="order" aria-label="장소 정렬"><option value="home">하얏트 가까운 순</option><option value="top">많이 소개된 순</option><option value="date">최근 영상순</option><option value="alpha">가나다순</option></select></label>
+   </div>
+  </div>
+ </div>
+ <div class="listgrid" id="listgrid">
+  <section id="listSide" aria-label="장소 목록">
+   <div class="listTitle" id="listTitle"></div>
+   <div id="routeBox"></div>
+   <div id="entries"></div>
+  </section>
+  <section class="mapShell" id="mapShell" aria-label="다낭과 호이안 장소 지도">
+   <div class="mapCanvas" id="mapCanvas" aria-label="확대할 수 있는 위치 지도"></div>
+   <div id="maptools" class="maptools">
+    <button data-action="resetmap" title="모든 검색 결과가 보이게 맞춤" aria-label="지도 범위 맞추기"><span data-icon="frame"></span></button>
+    <button data-action="home" title="하얏트로 이동" aria-label="하얏트로 이동"><span data-icon="home"></span></button>
+    <button data-action="locate" title="내 위치 표시" aria-label="내 위치 표시"><span data-icon="locate"></span></button>
+    <button data-action="zoomIn" title="확대" aria-label="지도 확대"><span data-icon="plus"></span></button>
+    <button data-action="zoomOut" title="축소" aria-label="지도 축소"><span data-icon="minus"></span></button>
+   </div>
+   <div class="mapHead" id="maphead"></div>
+   <div id="mapPeek" hidden></div>
+   <div class="mapFoot"><button id="mapMode" data-view="map"><span data-icon="expand"></span> 큰 지도</button><span id="kmGuide"></span><button id="mapExport" data-action="export"><span data-icon="download"></span> 내 지도용 KML</button></div>
+  </section>
+ </div>
+ <div id="catEnd"></div>
+</section>
+<section id="reader" class="wrap" hidden></section>
+</main>
+<footer class="foot wrap">
+ <div><b>다낭식탁</b><span>가격과 대기는 영상 속 방문 당시 기준이에요.</span></div>
+ <button data-action="info">출처 · 사진 · 지도 정보 <span data-icon="arrowUp"></span></button>
+</footer>
+<dialog id="panel" aria-labelledby="detailTitle"></dialog>
+<dialog id="viewer" aria-labelledby="viewTitle"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<noscript>이 여행서는 지도와 검색을 위해 자바스크립트를 사용해요. 브라우저 설정에서 자바스크립트를 켜주세요.</noscript>
+<script src="leaflet.js"></script>
+<script src="streets.js"></script>
+<script src="data.js"></script>
+<script src="guide-map.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
