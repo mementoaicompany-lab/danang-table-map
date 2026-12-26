@@ -693,3 +693,47 @@ body[data-view=map] .mapShell{grid-template-rows:clamp(390px,calc(100dvh - 358px
  .dSide{position:relative;top:auto;max-height:none}
 }
 
+
+.askHere{margin-top:12px;border:1px solid #cbdcd5;border-radius:10px;background:#f7faf6}
+.askHere summary{display:flex;align-items:center;gap:8px;padding:10px 13px;color:var(--sea);font-weight:675;font-size:14px;cursor:pointer;list-style:none}
+.askHere summary::-webkit-details-marker{display:none}
+.askHere summary svg:last-child{margin-left:auto;transform:rotate(90deg)}
+.askHere[open] summary svg:last-child{transform:rotate(270deg)}
+.askHere[open] summary{background:#e5f1ea;border-radius:10px 10px 0 0}
+.askHere>div{padding:1px 14px 7px}
+.askHere .phrase{gap:10px}
+.askHere .phrase b{font-size:20px;line-height:1.5;word-break:normal;letter-spacing:0}
+.askHere .phrase small{line-height:1.52;margin-top:7px}
+.askHere .phrase svg{flex-shrink:0;color:var(--sea)}
+.askFoot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px;flex-wrap:wrap}
+.askFoot small,.travelLink span{color:var(--shade);font-size:12.5px}
+.askFoot .low,.travelLink .low{font-weight:670;color:var(--sea);min-height:34px}
+.travelLink{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 -2px}
+.travelLink .low{min-height:40px;font-size:15px}
+#panel.mobilePaper{width:min(510px,calc(100vw - 24px))}
+.sending{text-align:center}
+.sending .summary,.receiving .summary{font-size:16px;margin:0 auto 15px}
+.sending .qrBox{line-height:0;background:white;width:min(100%,263px);margin:19px auto 23px;box-shadow:0 0 0 1px #d7dfd8;border-radius:9px}
+.sending .qrBox svg{width:100%;height:auto;shape-rendering:crispEdges;border-radius:9px}
+.sending .qrBox path{fill:#072f2b}
+.sending .hint{font-size:14px;padding:14px 0 0;line-height:1.65}
+.routeNote{padding:14px 17px;text-align:left;border-radius:10px;background:var(--pale);margin:12px 0 18px}
+.routeNote b{font-size:13px;color:var(--sea)}
+.routeNote p{font-size:16px;line-height:1.6;margin-top:4px}
+.receiving .nearRow>span{flex:none;color:var(--shade);font-size:14px}
+.sentSpots{margin-top:20px}
+#panel.widePanel:has(.askHere[open]) .dSide{position:relative;top:0}
+body[data-view=saved] #mapShell.expanded{grid-template-rows:clamp(355px,calc(100dvh - 198px),1000px) 44px auto}
+@media(min-width:851px){body[data-view=saved] .listgrid:has(.expanded){grid-template-columns:minmax(325px,.63fr) minmax(0,1.37fr);gap:27px}
+body[data-view=saved] .listgrid:has(.expanded) .rowBase{margin-left:0}}
+@media(max-width:850px){body[data-view=saved] #mapShell.expanded{grid-template-rows:clamp(330px,calc(100svh - 178px),800px) 40px auto;scroll-margin:7px}
+ .askFoot .low{font-size:13px}}
+@media(max-width:500px){
+ .sending .qrBox{width:min(100%,235px)}
+ .sending .summary,.receiving .summary{font-size:15px}
+ .receiving .nearRow>span{font-size:13px}
+ .askFoot small{font-size:12px}
+ .askHere .phrase b{font-size:19px}
+}
+
+.seeAlso{display:flex;flex-wrap:wrap;gap:5px 15px;margin-top:9px}.seeAlso .low{color:var(--sea);font-size:14px;font-weight:660;min-height:32px}.article .askHere{margin:18px 0}

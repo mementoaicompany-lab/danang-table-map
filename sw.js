@@ -1,6 +1,6 @@
 'use strict';
-const prefix='danang-table-static-',cacheName=prefix+'6c5c2670b05ad4';
-const assets=["./", "./LICENSE-font.txt", "./LICENSE-map.txt", "./LICENSE-serif.txt", "./app.js", "./cover.jpg", "./data.js", "./guide-map.js", "./guide.woff2", "./head.woff2", "./icon.svg", "./image-banhmi.jpg", "./image-baskets.jpg", "./image-beach.jpg", "./image-boats.jpg", "./image-bridge.jpg", "./image-buncha.jpg", "./image-caolau4.jpg", "./image-cathedral.jpg", "./image-coast.jpg", "./image-comtam.jpg", "./image-egg4.jpg", "./image-ice.jpg", "./image-lamp.jpg", "./image-market3.jpg", "./image-old4.jpg", "./image-pho.jpg", "./image-river.jpg", "./image-salt3.jpg", "./image-street.jpg", "./image-yellow.jpg", "./leaflet.css", "./leaflet.js", "./streets.js", "./style.css"];
+const prefix='danang-table-static-',cacheName=prefix+'914a1eb668f5fe';
+const assets=["./", "./LICENSE-font.txt", "./LICENSE-map.txt", "./LICENSE-serif.txt", "./app.js", "./cover.jpg", "./data.js", "./guide-map.js", "./guide.woff2", "./head.woff2", "./icon.svg", "./image-banhmi.jpg", "./image-baskets.jpg", "./image-beach.jpg", "./image-boats.jpg", "./image-bridge.jpg", "./image-buncha.jpg", "./image-caolau4.jpg", "./image-cathedral.jpg", "./image-coast.jpg", "./image-comtam.jpg", "./image-egg4.jpg", "./image-ice.jpg", "./image-lamp.jpg", "./image-market3.jpg", "./image-old4.jpg", "./image-pho.jpg", "./image-river.jpg", "./image-salt3.jpg", "./image-street.jpg", "./image-yellow.jpg", "./leaflet.css", "./leaflet.js", "./qr.js", "./streets.js", "./style.css"];
 const local=path=>new URL(path,self.registration.scope).href;
 const allowed=new Set(assets.map(local));
 self.addEventListener('install',e=>e.waitUntil((async()=>{
